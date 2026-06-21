@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Password Strength Analyzer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="analyzer" aria-labelledby="page-title">
+        <div class="header">
+          <div>
+            <p class="eyebrow">Security tool</p>
+            <h1 id="page-title">Password Strength Analyzer</h1>
+          </div>
+          <button id="clear-history" class="ghost-button" type="button">Clear saved hashes</button>
+        </div>
+
+        <label class="input-label" for="password">Enter password</label>
+        <div class="password-row">
+          <input
+            id="password"
+            type="password"
+            autocomplete="new-password"
+            spellcheck="false"
+            placeholder="Type a password to analyze"
+          />
+          <button id="toggle-password" class="icon-button" type="button" aria-label="Show password">Show</button>
+        </div>
+
+        <div class="meter-wrap" aria-live="polite">
+          <div class="meter-track">
+            <div id="meter-fill" class="meter-fill"></div>
+          </div>
+          <div class="score-line">
+            <strong id="score-label">Waiting</strong>
+            <span id="score-value">0 / 100</span>
+          </div>
+        </div>
+
+        <div class="grid">
+          <section class="panel">
+            <h2>Checks</h2>
+            <ul id="checks" class="check-list"></ul>
+          </section>
+
+          <section class="panel">
+            <h2>Suggestions</h2>
+            <ul id="suggestions" class="suggestion-list"></ul>
+          </section>
+        </div>
+
+        <section class="panel alternatives">
+          <div class="panel-head">
+            <h2>Stronger Alternatives</h2>
+            <button id="generate" class="primary-button" type="button">Generate</button>
+          </div>
+          <div id="alternatives" class="alternatives-list"></div>
+        </section>
+
+        <section class="panel reuse">
+          <div>
+            <h2>Password Reuse Check</h2>
+            <p>
+              Save only a SHA-256 hash locally, then compare future entries against it.
+              The password text is never stored.
+            </p>
+          </div>
+          <button id="save-password" class="primary-button" type="button">Save hash</button>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
